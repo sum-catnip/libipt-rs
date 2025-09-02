@@ -3,14 +3,14 @@ use libipt_sys::pt_conf_addr_filter;
 use num_enum::TryFromPrimitive;
 use std::mem::{transmute, zeroed};
 
-/// This corresponds to the IA32_RTIT_ADDRn_CFG MSRs
+/// This corresponds to the IA32_RTIT_CTL.ADDRn_CFG MSRs
 #[derive(Clone, Copy, TryFromPrimitive, PartialEq, Debug, Default)]
 #[repr(u32)]
 pub enum AddrFilterType {
     #[default]
     DISABLED = 0,
     FILTER = 1,
-    STOP = 2,
+    STOP = 2,       // todo: this should probably renamed to TraceStop
 }
 
 impl AddrFilterType {
