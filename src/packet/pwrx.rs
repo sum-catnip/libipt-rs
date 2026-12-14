@@ -1,4 +1,5 @@
 use libipt_sys::{pt_packet_pwrx, pt_packet_type_ppt_pwrx};
+use std::mem;
 
 /// A PWRX packet.
 /// Packet: pwrx
@@ -11,13 +12,12 @@ impl Pwrx {
         Pwrx(pt_packet_pwrx {
             last,
             deepest,
-            __bindgen_padding_0: Default::default(),
             _bitfield_1: pt_packet_pwrx::new_bitfield_1(
                 interrupt as u32,
                 store as u32,
                 autonomous as u32,
             ),
-            _bitfield_align_1: [],
+            ..unsafe { mem::zeroed() }
         })
     }
 

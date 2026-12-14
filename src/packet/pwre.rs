@@ -1,4 +1,5 @@
 use libipt_sys::{__BindgenBitfieldUnit, pt_packet_pwre, pt_packet_type_ppt_pwre};
+use std::mem;
 
 /// A PWRE packet.
 /// Packet: pwre
@@ -11,9 +12,8 @@ impl Pwre {
         Pwre(pt_packet_pwre {
             state,
             sub_state: substate,
-            _bitfield_align_1: [],
             _bitfield_1: __BindgenBitfieldUnit::new([hw as u8]),
-            __bindgen_padding_0: Default::default(),
+            ..unsafe { mem::zeroed() }
         })
     }
 

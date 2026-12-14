@@ -5,6 +5,7 @@ use libipt_sys::{
     pt_packet_mode__bindgen_ty_1, pt_packet_mode_exec, pt_packet_mode_tsx, pt_packet_type_ppt_mode,
 };
 use std::fmt::{Debug, Formatter};
+use std::mem;
 
 bitflags! {
     /// A mode.exec packet
@@ -32,9 +33,8 @@ impl From<Exec> for pt_packet_mode__bindgen_ty_1 {
     fn from(val: Exec) -> Self {
         pt_packet_mode__bindgen_ty_1 {
             exec: pt_packet_mode_exec {
-                _bitfield_align_1: [],
                 _bitfield_1: __BindgenBitfieldUnit::new([val.bits() as u8]),
-                __bindgen_padding_0: Default::default(),
+                ..unsafe { mem::zeroed() }
             },
         }
     }
@@ -44,9 +44,8 @@ impl From<Tsx> for pt_packet_mode__bindgen_ty_1 {
     fn from(val: Tsx) -> Self {
         pt_packet_mode__bindgen_ty_1 {
             tsx: pt_packet_mode_tsx {
-                _bitfield_align_1: [],
                 _bitfield_1: __BindgenBitfieldUnit::new([val.bits() as u8]),
-                __bindgen_padding_0: Default::default(),
+                ..unsafe { mem::zeroed() }
             },
         }
     }

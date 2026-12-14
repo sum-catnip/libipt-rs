@@ -163,6 +163,6 @@ mod test {
         let mut isc = SectionCache::new(None).unwrap();
         isc.set_limit(111).unwrap();
         isc.set_limit(0).unwrap();
-        isc.set_limit(std::u64::MAX).unwrap();
+        isc.set_limit(u64::MAX).unwrap();
     }
 }

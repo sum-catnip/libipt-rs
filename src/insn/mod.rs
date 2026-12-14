@@ -76,6 +76,7 @@ mod test {
     use super::*;
     use libipt_sys::pt_exec_mode_ptem_32bit;
     use libipt_sys::pt_insn_class_ptic_call;
+    use std::mem;
 
     #[test]
     fn test_insn_props() {
@@ -87,9 +88,8 @@ mod test {
             iclass: pt_insn_class_ptic_call,
             raw: data,
             size: 8,
-            _bitfield_align_1: [],
             _bitfield_1: pt_insn::new_bitfield_1(0, 1),
-            __bindgen_padding_0: Default::default(),
+            ..unsafe { mem::zeroed() }
         });
 
         assert_eq!(blk.ip(), 1);

@@ -1,4 +1,5 @@
 use libipt_sys::{__BindgenBitfieldUnit, pt_packet_exstop, pt_packet_type_ppt_exstop};
+use std::mem;
 
 /// A EXSTOP packet.
 /// Packet: exstop
@@ -9,9 +10,8 @@ impl Exstop {
     #[must_use]
     pub fn new(ip: bool) -> Self {
         Exstop(pt_packet_exstop {
-            _bitfield_align_1: [],
             _bitfield_1: __BindgenBitfieldUnit::new([ip as u8]),
-            __bindgen_padding_0: Default::default(),
+            ..unsafe { mem::zeroed() }
         })
     }
 

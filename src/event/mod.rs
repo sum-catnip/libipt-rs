@@ -188,9 +188,7 @@ mod test {
             lost_mtc: 2,
             lost_cyc: 3,
             _bitfield_1: pt_event::new_bitfield_1(1, 0, 1),
-            variant: unsafe { mem::zeroed() },
-            reserved: [0; 2],
-            _bitfield_align_1: [],
+            ..unsafe { mem::zeroed() }
         };
 
         let evt = Event(evt);

@@ -77,10 +77,10 @@ mod test {
         assert_eq!(asid.vmcs(), Some(2));
 
         // -1 because max would be NO_CR3
-        asid.set_cr3(std::u64::MAX - 1);
-        asid.set_vmcs(std::i64::MAX as u64);
-        assert_eq!(asid.cr3(), Some(std::u64::MAX - 1));
-        assert_eq!(asid.vmcs(), Some(std::i64::MAX as u64));
+        asid.set_cr3(u64::MAX - 1);
+        asid.set_vmcs(i64::MAX as u64);
+        assert_eq!(asid.cr3(), Some(u64::MAX - 1));
+        assert_eq!(asid.vmcs(), Some(i64::MAX as u64));
     }
 
     #[test]

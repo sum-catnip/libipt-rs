@@ -1,4 +1,5 @@
 use libipt_sys::{__BindgenBitfieldUnit, pt_packet_ptw, pt_packet_type_ppt_ptw};
+use std::mem;
 
 /// A PTW packet.
 /// Packet: ptw
@@ -11,9 +12,8 @@ impl Ptw {
         Ptw(pt_packet_ptw {
             payload,
             plc,
-            _bitfield_align_1: [],
             _bitfield_1: __BindgenBitfieldUnit::new([ip as u8]),
-            __bindgen_padding_0: Default::default(),
+            ..unsafe { mem::zeroed() }
         })
     }
 

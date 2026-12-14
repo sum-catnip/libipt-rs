@@ -102,6 +102,7 @@ impl Block {
 mod test {
     use super::*;
     use libipt_sys::{pt_exec_mode_ptem_32bit, pt_insn_class_ptic_error};
+    use std::mem;
 
     #[test]
     fn test_block_props() {
@@ -115,9 +116,8 @@ mod test {
             ninsn: 4,
             raw: data,
             size: 8,
-            _bitfield_align_1: [],
             _bitfield_1: pt_block::new_bitfield_1(0, 1),
-            __bindgen_padding_0: Default::default(),
+            ..unsafe { mem::zeroed() }
         });
 
         assert_eq!(blk.ip(), 1);
@@ -143,9 +143,8 @@ mod test {
             ninsn: 4,
             raw: data,
             size: 8,
-            _bitfield_align_1: [],
             _bitfield_1: pt_block::new_bitfield_1(0, 0),
-            __bindgen_padding_0: Default::default(),
+            ..unsafe { mem::zeroed() }
         });
 
         assert_eq!(blk.ip(), 1);
